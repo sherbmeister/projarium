@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/support.php';
 session_start();
 
 const APP_NAME = 'Projarium';
@@ -281,7 +282,7 @@ function layout(string $title, string $content): void
     $menu = $u
         ? '<details class="user-menu"><summary>' . h($u['username']) . '</summary><div><a href="?a=profile">Preferences</a>' . $admin . '<button type="button" data-version-log-open>Version</button><a href="?a=logout">Sign out</a></div></details>'
         : '<a href="?a=login">Sign in</a><a class="btn primary" href="?a=register">Register</a>';
-    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>' . h($title) . ' - ' . APP_NAME . '</title><link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="assets/style.css?v=20260812-initial"></head><body data-theme="' . h($theme) . '"' . $mobileLock . '><div class="app-shell"><header class="topbar"><a class="brand" href="?"><img src="assets/icon.png" alt=""><span><strong>Projarium</strong><small>Project workspace</small></span></a><nav><a href="?">Projects</a>' . ($u ? '<a href="?a=project-new">New project</a>' : '') . $menu . '</nav></header><main class="wrap">' . (flash() ?? '') . $content . '</main><footer class="footer"><button class="footer-brand" type="button" data-version-log-open><img src="assets/icon.png" alt=""><span>&copy; 2026 Projarium v' . h(setting('app_version', INITIAL_APP_VERSION)) . '</span></button><p><a href="mailto:' . h(APP_REPLY_TO) . '">' . h(APP_REPLY_TO) . '</a> &middot; <a href="https://mariusserbanica.co.uk/" target="_blank" rel="noopener noreferrer">mariusserbanica.co.uk</a></p></footer></div>' . changelog_html() . '<script src="assets/app.js?v=20260812-initial"></script></body></html>';
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>' . h($title) . ' - ' . APP_NAME . '</title><link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="assets/style.css?v=20260812-initial"></head><body data-theme="' . h($theme) . '"' . $mobileLock . '><div class="app-shell"><header class="topbar"><a class="brand" href="?"><img src="assets/icon.png" alt=""><span><strong>Projarium</strong><small>Project workspace</small></span></a><nav><a href="?">Projects</a>' . ($u ? '<a href="?a=project-new">New project</a>' : '') . $menu . '</nav></header><main class="wrap">' . (flash() ?? '') . $content . '</main>' . app_coffee_support_html('Projarium') . '<footer class="footer"><button class="footer-brand" type="button" data-version-log-open><img src="assets/icon.png" alt=""><span>&copy; 2026 Projarium v' . h(setting('app_version', INITIAL_APP_VERSION)) . '</span></button><p><a href="mailto:' . h(APP_REPLY_TO) . '">' . h(APP_REPLY_TO) . '</a> &middot; <a href="https://mariusserbanica.co.uk/" target="_blank" rel="noopener noreferrer">mariusserbanica.co.uk</a></p></footer></div>' . changelog_html() . '<script src="assets/app.js?v=20260812-initial"></script></body></html>';
 }
 
 function changelog_html(): string
