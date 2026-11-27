@@ -232,7 +232,8 @@ th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; 
   padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
   color: var(--muted);
 }
-.footer-brand { background: transparent; color: var(--ink); border: 0; }
+.footer-brand { background: transparent; color: var(--ink); border: 0; padding: 0; min-height: 0; line-height: 1.2; }
+.footer p { margin: 0; }
 .footer-brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
 .version-dialog { width: min(640px, calc(100% - 24px)); border: 1px solid var(--line); border-radius: 8px; padding: 0; background: var(--panel); color: var(--ink); }
 .version-dialog::backdrop { background: rgba(0,0,0,.6); }
